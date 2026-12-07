@@ -10,7 +10,7 @@ const EMAIL = "mohshinimampranto@gmail.com";
 const PHONE = "+8801622710529";
 const PHONE_DISPLAY = "+880 1622-710529";
 const FACEBOOK = "https://www.facebook.com/mohshin.imam.pranto";
-const LINKEDIN = "https://www.linkedin.com/in/mohshin-imam-pranto-982343247";
+const LINKEDIN = "https://www.linkedin.com/in/mohshin-imam-pranto";
 
 const nav = [
   { href: "#about", label: "About" },
@@ -31,9 +31,9 @@ const ticker = [
 ];
 
 const stats = [
-  { n: 3, suffix: "+", label: "years in HR" },
+  { n: 38, suffix: "", label: "employees whose HR I run end to end at WPXPO" },
   { n: 150, suffix: "+", label: "people covered by the SOPs I wrote" },
-  { n: 3, suffix: "", label: "worlds: software, corporate, factory" },
+  { n: 7, suffix: "", label: "successful hires as recruiter" },
 ];
 
 const jobs = [
@@ -42,11 +42,13 @@ const jobs = [
     org: "WPXPO",
     time: "Feb 2026 – now",
     points: [
-      "Run daily HR operations: attendance, leave, employee records and documentation.",
-      "Support full-cycle recruitment, from screening and interviews to onboarding.",
-      "Write and roll out HR policies, SOPs and admin processes.",
-      "Prepare monthly payroll inputs by verifying attendance and leave records.",
-      "Track KPIs and disciplinary records, and report to management.",
+      "Manage end-to-end HR for 38 employees: recruitment, onboarding, attendance, leave and records, with 7 successful hires as recruiter.",
+      "Standardized HR with 6 policies and SOPs plus 10+ forms and templates.",
+      "Cut late attendance from about 40% to 10% with structured monitoring, reporting and disciplinary tracking.",
+      "Run KPI-based performance monitoring across 5–6 departments through weekly planning and reporting.",
+      "Coordinate payroll and tax compliance: salary tax, incentives, VAT, TDS, e-Challan and quarterly submissions.",
+      "Organize 1–2 training sessions a month and measure them with pre- and post-training assessments.",
+      "Support SaaS and Shopify growth work, helping lift marketing target achievement from about 70% to 80–85%.",
     ],
   },
   {
@@ -54,11 +56,10 @@ const jobs = [
     org: "Fitment Craft",
     time: "Feb 2025 – Feb 2026",
     points: [
-      "Implemented ISO-based HR systems (QMS and EMS) across corporate and factory operations.",
-      "Developed HR policies and SOPs that standardized processes for 150+ employees.",
-      "Managed recruitment, onboarding and KPI-driven performance evaluations.",
-      "Ran monthly payroll processing, attendance checks and salary administration.",
-      "Delivered training and employee engagement programs.",
+      "Supported HR for 150+ employees across corporate and factory: recruitment, onboarding, payroll and attendance verification.",
+      "Developed HR policies, SOPs and admin guidelines in line with Bangladesh Labour Law.",
+      "Supported ISO-based QMS and EMS implementation across corporate and factory operations.",
+      "Coordinated training, engagement initiatives and KPI-based performance evaluations.",
     ],
   },
   {
@@ -76,9 +77,8 @@ const jobs = [
     org: "Real Capita Group",
     time: "Feb 2023 – Jun 2023",
     points: [
-      "Assisted with recruitment, onboarding and HR documentation.",
-      "Monitored performance, attendance and target achievement.",
-      "Supported policy drafting and HR reporting.",
+      "Supported HR documentation, employee files, notices, meeting minutes and data entry.",
+      "Assisted with recruitment, HR reporting and performance monitoring.",
     ],
   },
   {
@@ -86,36 +86,36 @@ const jobs = [
     org: "Jago FM 94.4",
     time: "2017 – 2019",
     points: [
-      "Presented on air and worked as a voice artist.",
-      "Directed music and supported event operations.",
+      "Delivered live on-air presentations and professional voiceovers.",
+      "Directed music and supported event operations for successful program execution.",
     ],
   },
 ];
 
 const skills = [
   {
-    title: "HR operations",
-    text: "Employee records, attendance, leave management, HR documentation, process coordination.",
+    title: "Hiring",
+    text: "End-to-end recruitment, candidate screening, interview coordination, hiring and onboarding.",
   },
   {
-    title: "Hiring",
-    text: "Candidate screening, interview scheduling, recruitment coordination, onboarding.",
+    title: "HR operations",
+    text: "Employee records, attendance, leave administration, HR documentation and workforce administration.",
   },
   {
     title: "Performance tracking",
-    text: "KPI tracking, evaluation support, disciplinary records, management reporting.",
+    text: "KPI tracking, evaluation, monitoring, reporting and performance improvement.",
   },
   {
     title: "Policy and compliance",
-    text: "HR policy and SOP development, administrative guidelines, ISO systems (QMS and EMS).",
+    text: "Bangladesh Labour Law, HR policies, SOP development, workplace compliance, ISO QMS and EMS.",
   },
   {
-    title: "Payroll and attendance",
-    text: "Attendance verification, payroll processing support, salary administration, data accuracy.",
+    title: "Payroll and tax",
+    text: "Payroll support, salary and incentive calculations, VAT, TDS, e-Challan and tax documentation.",
   },
   {
     title: "The people side",
-    text: "Employee engagement, training coordination, HR analytics, team coordination, clear communication.",
+    text: "Employee relations, engagement, training and development, HR analytics and cross-team collaboration.",
   },
 ];
 
@@ -129,10 +129,17 @@ const education = [
 const tools = [
   "Rysenova HRIS",
   "Odoo HRMS-ERP",
+  "Trackabi",
+  "Nifty",
   "Microsoft 365",
   "Google Workspace",
   "Microsoft Excel",
   "Google Sheets",
+  "ChatGPT",
+  "Claude",
+  "Gemini",
+  "Canva",
+  "Gamma",
 ];
 
 /* ---------- small hand-drawn marker SVGs (they draw themselves via GSAP) ---------- */

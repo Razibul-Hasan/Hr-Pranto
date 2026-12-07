@@ -27,7 +27,7 @@ const siteUrl =
 
 const TITLE = "Mohshin Imam Pranto | HR Generalist in Dhaka, Bangladesh";
 const DESCRIPTION =
-  "HR Generalist in Dhaka with 3+ years in recruitment, onboarding, payroll inputs, KPI tracking and HR policy and SOP development. Currently at WPXPO.";
+  "HR Generalist in Dhaka with 2.5+ years in recruitment, HR operations, payroll and tax compliance, KPI tracking and HR policy and SOP development. Currently at WPXPO.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -117,7 +117,7 @@ const personJsonLd = {
     "HR policy and SOP development",
     "ISO QMS and EMS",
   ],
-  sameAs: ["https://www.linkedin.com/in/mohshin-imam-pranto-982343247"],
+  sameAs: ["https://www.linkedin.com/in/mohshin-imam-pranto"],
 };
 
 // Adds the animation-ready class before first paint, unless the visitor prefers reduced motion.
