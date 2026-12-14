@@ -1,23 +1,9 @@
 import type { Metadata, Viewport } from "next";
-import { Anton, Archivo, Patrick_Hand } from "next/font/google";
+import { Inter, Sora } from "next/font/google";
 import "./globals.css";
 
-const display = Anton({
-  variable: "--font-display",
-  subsets: ["latin"],
-  weight: "400",
-});
-
-const marker = Patrick_Hand({
-  variable: "--font-marker",
-  subsets: ["latin"],
-  weight: "400",
-});
-
-const body = Archivo({
-  variable: "--font-body",
-  subsets: ["latin"],
-});
+const sora = Sora({ variable: "--sora", subsets: ["latin"], weight: ["400", "600", "700", "800"] });
+const inter = Inter({ variable: "--inter", subsets: ["latin"], weight: ["400", "500", "600"] });
 
 // Set NEXT_PUBLIC_SITE_URL to the final domain; on Netlify (URL) and Vercel the site URL is picked up automatically.
 const siteUrl =
@@ -88,7 +74,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#f1eadb",
+  themeColor: "#020818",
   width: "device-width",
   initialScale: 1,
 };
@@ -134,7 +120,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${display.variable} ${marker.variable} ${body.variable}`}
+      className={`${sora.variable} ${inter.variable}`}
       suppressHydrationWarning
     >
       {/* Extensions (Grammarly, Bitdefender, etc.) inject attributes into <body> before React loads. */}

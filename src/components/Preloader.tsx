@@ -6,13 +6,12 @@ import gsap from "gsap";
 /**
  * Loading screen: a dark, full-screen headline reel. One giant word per beat
  * (the HR pipeline), a real progress counter that waits for fonts and assets,
- * a red flash at 100%, then the screen lifts away. The hero entrance in
- * Motion.tsx waits for the "preloader:start-hero" event.
+ * a neon-blue flash at 100%, then the screen lifts away.
  */
 
 const MIN_MS = 1900; // long enough to read the reel
 const WORDS = ["Screen.", "Interview.", "Hire.", "Onboard.", "Keep."];
-const COLORS = ["#f1eadb", "#ffe600", "#f1eadb", "#ffe600", "#e4202b"];
+const COLORS = ["#eef4ff", "#62c6ff", "#eef4ff", "#8fe3ff", "#3d8bff"];
 
 export default function Preloader() {
   const rootRef = useRef<HTMLDivElement>(null);
@@ -40,7 +39,6 @@ export default function Preloader() {
     // Reduced motion (or animation gate off): no loader at all.
     if (!html.classList.contains("js-anim")) {
       hide();
-      window.dispatchEvent(new Event("preloader:start-hero"));
       return;
     }
 
@@ -114,13 +112,13 @@ export default function Preloader() {
           onUpdate: render,
           onComplete: () => {
             const tl = gsap.timeline({ onComplete: hide });
-            // punch: flip to red, hold, then lift both curtains and release the hero
-            tl.to(root, { backgroundColor: "#e4202b", duration: 0.12, ease: "none" })
-              .to(wordRef.current, { color: "#141414", duration: 0.12, ease: "none" }, "<")
+            // punch: flash to neon blue, hold, then lift both curtains
+            tl.to(root, { backgroundColor: "#2f6dff", duration: 0.12, ease: "none" })
+              .to(wordRef.current, { color: "#ffffff", textShadow: "0 0 40px #8fe3ff, 0 0 90px #62c6ff", duration: 0.12, ease: "none" }, "<")
               .to({}, { duration: 0.4 })
               .to(root, { yPercent: -100, duration: 0.9, ease: "power4.inOut" }, "lift")
               .to(under, { yPercent: -100, duration: 0.9, ease: "power4.inOut" }, "lift+=0.1")
-              .call(() => window.dispatchEvent(new Event("preloader:start-hero")), [], "lift+=0.45");
+              .call(() => html.classList.remove("is-loading"), [], "lift+=0.45");
           },
         });
       });
@@ -135,43 +133,37 @@ export default function Preloader() {
 
   return (
     <>
-      {/* paper-coloured curtain sits behind and lifts a beat later */}
-      <div ref={underRef} data-preloader-under aria-hidden className="preloader-curtain bg-paper" />
+      {/* glowing sky-blue curtain sits behind and lifts a beat later */}
+      <div ref={underRef} data-preloader-under aria-hidden className="preloader-curtain" />
       <div
         ref={rootRef}
         data-preloader
         role="status"
         aria-live="polite"
         aria-label="Loading the portfolio"
-        className="preloader-curtain flex-col justify-between bg-ink text-paper"
+        className="preloader-curtain"
       >
-        <div className="flex items-start justify-between gap-4 p-5 sm:p-8">
-          <p className="font-display whitespace-nowrap text-2xl leading-none tracking-wide sm:text-3xl">
-            M.I. PRANTO
-          </p>
-          <p className="font-hand text-sm text-paper/60 sm:text-base">HR Generalist</p>
+        <div className="pl-top">
+          <p className="pl-logo"><b>MIP</b>M.I. PRANTO</p>
+          <p className="pl-sub">HR Generalist</p>
         </div>
 
-        <div className="grid flex-1 place-items-center overflow-hidden px-2" aria-hidden>
-          <p
-            ref={wordRef}
-            className="font-display select-none whitespace-nowrap text-center text-[clamp(3.6rem,22vw,19rem)] uppercase leading-[0.85]"
-            style={{ color: COLORS[0], visibility: "hidden" }}
-          >
+        <div className="pl-mid" aria-hidden>
+          <p ref={wordRef} className="pl-word" style={{ color: COLORS[0], visibility: "hidden" }}>
             {WORDS[0]}
           </p>
         </div>
 
-        <div className="p-5 sm:p-8">
-          <div className="mb-3 flex items-end justify-between">
-            <p className="font-hand text-base text-paper/60 sm:text-lg">loading the rulebook…</p>
-            <p className="font-display text-5xl leading-none sm:text-7xl">
+        <div className="pl-bot">
+          <div className="pl-row">
+            <p className="pl-sub">loading the rulebook…</p>
+            <p className="pl-count">
               <span ref={countRef}>0</span>
-              <span className="text-marker">%</span>
+              <em>%</em>
             </p>
           </div>
-          <div className="h-2 w-full bg-paper/15">
-            <span ref={barRef} className="block h-full origin-left scale-x-0 bg-marker" />
+          <div className="pl-track">
+            <span ref={barRef} />
           </div>
         </div>
       </div>
