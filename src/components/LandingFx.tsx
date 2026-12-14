@@ -12,6 +12,23 @@ export default function LandingFx() {
     const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const cleanups: (() => void)[] = [];
 
+    // In-page links (#about, #contact, ...) scroll smoothly without putting the #id in the URL.
+    if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+    const onAnchorClick = (ev: MouseEvent) => {
+      if (ev.defaultPrevented || ev.button !== 0 || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
+      const a = (ev.target as Element).closest?.<HTMLAnchorElement>('a[href^="#"]');
+      if (!a) return;
+      const id = a.getAttribute("href")!.slice(1);
+      const target = id ? document.getElementById(id) : null;
+      if (id && !target) return;
+      ev.preventDefault();
+      const behavior: ScrollBehavior = still ? "auto" : "smooth";
+      if (!target || id === "top") window.scrollTo({ top: 0, behavior });
+      else target.scrollIntoView({ behavior, block: "start" });
+    };
+    document.addEventListener("click", onAnchorClick);
+    cleanups.push(() => document.removeEventListener("click", onAnchorClick));
+
     $$(".hero-txt>*,section .tag,section h2,section .lead,.stats>div").forEach((el) => el.classList.add("rv"));
     $$(".tl>.job,.minor>.job:first-child,.about>.frame").forEach((el) => el.classList.add("fl"));
     $$(".minor>.job:last-child,.about>div:not(.frame),.cgrid>.card").forEach((el) => el.classList.add("fr"));
