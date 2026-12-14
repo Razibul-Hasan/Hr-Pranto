@@ -1,15 +1,11 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Sora } from "next/font/google";
+import { siteUrl } from "@/lib/site";
 import "./globals.css";
 
-const sora = Sora({ variable: "--sora", subsets: ["latin"], weight: ["400", "600", "700", "800"] });
-const inter = Inter({ variable: "--inter", subsets: ["latin"], weight: ["400", "500", "600"] });
-
-// Set NEXT_PUBLIC_SITE_URL to the final domain; on Netlify (URL) and Vercel the site URL is picked up automatically.
-const siteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL ??
-  process.env.URL ?? // Netlify: the primary site URL
-  (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:3000");
+// Both are variable fonts: leaving out `weight` loads one file per family instead of one per weight.
+const sora = Sora({ variable: "--sora", subsets: ["latin"] });
+const inter = Inter({ variable: "--inter", subsets: ["latin"] });
 
 const TITLE = "Mohshin Imam Pranto | HR Generalist in Dhaka, Bangladesh";
 const DESCRIPTION =
@@ -50,11 +46,12 @@ export const metadata: Metadata = {
     // 1200x630 (1.91:1) is the size Facebook, LinkedIn, WhatsApp, X and Slack all display best.
     images: [
       {
-        url: "/og-image.jpg",
+        // ?v= changes whenever the image does, so Facebook/LinkedIn/WhatsApp fetch the new one instead of a cached copy.
+        url: "/og-image.jpg?v=2",
         width: 1200,
         height: 630,
         type: "image/jpeg",
-        alt: "Mohshin Imam Pranto, HR Generalist in Dhaka. Page-one headline: HR guy writes rulebook for 150+ people.",
+        alt: "Mohshin Imam Pranto, HR Generalist at WPXPO in Dhaka: 150+ employees supported, 20+ hires, 6 HR policies and SOPs.",
       },
     ],
   },
@@ -64,17 +61,17 @@ export const metadata: Metadata = {
     description: DESCRIPTION,
     images: [
       {
-        url: "/og-image.jpg",
+        url: "/og-image.jpg?v=2",
         width: 1200,
         height: 630,
-        alt: "Mohshin Imam Pranto, HR Generalist in Dhaka.",
+        alt: "Mohshin Imam Pranto, HR Generalist at WPXPO in Dhaka.",
       },
     ],
   },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#020818",
+  themeColor: "#F7F6F2",
   width: "device-width",
   initialScale: 1,
 };
@@ -106,9 +103,12 @@ const personJsonLd = {
   sameAs: ["https://www.linkedin.com/in/mohshin-imam-pranto"],
 };
 
-// Adds the animation-ready class before first paint, unless the visitor prefers reduced motion.
-// It also locks scrolling while the loading screen shows, with a hard failsafe so a visitor can never get stuck.
-const gate = `try{var d=document.documentElement;if(!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('js-anim','is-loading');setTimeout(function(){d.classList.remove('is-loading');d.classList.add('preloader-timeout')},9000)}}catch(e){}`;
+// Runs before first paint, and only when the visitor has not asked for reduced motion:
+// - `fx` hides scroll-reveal content so it can fade in (LandingFx). If the page script has not started
+//   within 6s (`fx-live` missing), the class is removed again so content can never stay hidden.
+// - `js-anim` + `is-loading` show the loading screen, once per browser session (reloads skip it),
+//   with a hard 9s failsafe so a visitor can never get stuck behind it.
+const gate = `try{var d=document.documentElement,k;if(!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('fx');setTimeout(function(){if(!d.classList.contains('fx-live'))d.classList.remove('fx')},6000);try{k=sessionStorage.getItem('mip-pl')}catch(e){}if(!k){d.classList.add('js-anim','is-loading');setTimeout(function(){d.classList.remove('is-loading');d.classList.add('preloader-timeout')},9000)}}}catch(e){}`;
 
 // Security extensions (Bitdefender TrafficLight and similar) stamp `bis_skin_checked` on every <div>
 // before React hydrates, which React reports as a hydration mismatch. This runs first, strips only

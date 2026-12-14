@@ -1,6 +1,9 @@
 /* eslint-disable @next/next/no-img-element */
+import CvButton from "@/components/CvButton";
 import LandingFx from "@/components/LandingFx";
+import MobileNav from "@/components/MobileNav";
 import Preloader from "@/components/Preloader";
+import { NAV_LINKS } from "@/lib/nav";
 
 const RESUME = "/MI-Pranto-Resume.pdf";
 
@@ -50,35 +53,29 @@ const stats: [number, string][] = [
   [20, "successful hires as recruiter"],
 ];
 
-function DownloadIcon() {
-  return (
-    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="M12 4v11M7 10l5 5 5-5M5 20h14" />
-    </svg>
-  );
-}
 
 export default function Home() {
   return (
     <>
-      <nav>
+      <a className="skip" href="#main">Skip to content</a>
+      <nav className="topnav" aria-label="Primary">
         <div className="wrap">
-          <a className="logo" href="#top"><b>MIP</b>Mohshin Imam Pranto</a>
-          <ul>
-            <li><a href="#about">About</a></li>
-            <li><a href="#impact">Impact</a></li>
-            <li><a href="#experience">Experience</a></li>
-            <li><a href="#skills">Skills</a></li>
-            <li><a href="#contact">Contact</a></li>
+          <a className="logo" href="#top"><span className="logo-mark"><img src="/logo-mark.webp" width={123} height={192} alt="" /></span>Mohshin Imam Pranto</a>
+          <ul className="nav-links">
+            {NAV_LINKS.map(([href, label]) => (
+              <li key={href}><a href={href}>{label}</a></li>
+            ))}
           </ul>
-          <a className="btn" href="#contact">Let&apos;s talk</a>
+          <a className="btn nav-cta" href="#contact">Let&apos;s talk</a>
+          <MobileNav />
         </div>
       </nav>
 
+      <main id="main">
       <header className="hero" id="top">
         <div className="wrap">
           <div className="hero-txt">
-            <span className="status"><i></i>HR Generalist at WPXPO · Dhaka, Bangladesh</span>
+            <span className="status"><i aria-hidden="true"></i>HR Generalist at WPXPO · Dhaka, Bangladesh</span>
             <h1>Mohshin Imam <span>Pranto</span></h1>
             <p className="role">HR Operations <i>·</i> Recruitment <i>·</i> People &amp; Culture</p>
             <p className="sum">
@@ -86,22 +83,22 @@ export default function Home() {
               performance and payroll that&apos;s compliant, across software, corporate and factory teams.
             </p>
             <div className="cta">
-              <a className="btn" href={RESUME} target="_blank" rel="noopener"><DownloadIcon />Get Resume / CV</a>
+              <CvButton href={RESUME} />
               <a className="btn ghost" href="#experience">View experience</a>
             </div>
           </div>
           <div className="photo">
-            <img src="/pranto-hero.webp" alt="Mohshin Imam Pranto in a dark suit, arms crossed" fetchPriority="high" />
+            <img src="/pranto-hero.webp" alt="Mohshin Imam Pranto in a dark suit, arms crossed" width={640} height={951} fetchPriority="high" decoding="async" />
             <div className="chip c1">
-              <i><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2" /><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18" /></svg></i>
+              <i aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2" /><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18" /></svg></i>
               <div><b>2.5+ years</b><span>in HR operations</span></div>
             </div>
             <div className="chip c2">
-              <i><svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2" /><path d="M10 10h4v4h-4zM9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4" /></svg></i>
+              <i aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2" /><path d="M10 10h4v4h-4zM9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4" /></svg></i>
               <div><b>AI-centric</b><span>Tech-savvy HR professional</span></div>
             </div>
             <div className="chip c3">
-              <i><svg viewBox="0 0 24 24"><path d="M3 3v18h18" /><path d="m7 15 4-5 3 3 5-7" /></svg></i>
+              <i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 3v18h18" /><path d="m7 15 4-5 3 3 5-7" /></svg></i>
               <div><b>Analytical</b><span>Google Workspace &amp;<br />Microsoft 365 expert</span></div>
             </div>
           </div>
@@ -112,7 +109,7 @@ export default function Home() {
         <div className="wrap stats">
           {stats.map(([n, label]) => (
             <div key={label}>
-              <b><i data-n={n} style={{ fontStyle: "normal" }}>{n}</i><em>+</em></b>
+              <b><span className="sr">{n}+</span><i data-n={n} aria-hidden="true">{n}</i><em aria-hidden="true">+</em></b>
               <span>{label}</span>
             </div>
           ))}
@@ -122,7 +119,7 @@ export default function Home() {
       <section id="about">
         <div className="wrap about">
           <div className="frame rv">
-            <img src="/pranto-desk.webp" alt="Pranto at his desk with a laptop" loading="lazy" />
+            <img src="/pranto-desk.webp" alt="Pranto at his desk with a laptop" width={640} height={800} loading="lazy" decoding="async" />
             <div className="badge"><b>Your Business Growth Partner</b>“When your people grow, your business grows.”</div>
           </div>
           <div className="rv">
@@ -237,7 +234,7 @@ export default function Home() {
           <div className="skills" id="sk">
             {skills.map(([icon, title, sub]) => (
               <div className="card sk rv" key={title}>
-                <svg viewBox="0 0 24 24" dangerouslySetInnerHTML={{ __html: ic[icon] }} />
+                <svg viewBox="0 0 24 24" aria-hidden="true" dangerouslySetInnerHTML={{ __html: ic[icon] }} />
                 <div><h3>{title}</h3><p>{sub}</p></div>
               </div>
             ))}
@@ -250,7 +247,7 @@ export default function Home() {
           <div className="rv">
             <span className="tag">Tools</span>
             <h2>Systems I work in</h2>
-            <div className="tools" id="tools" style={{ marginTop: 28 }}>
+            <div className="tools" id="tools">
               {tools.map(([group, items]) => (
                 <div key={group}>
                   <h3>{group}</h3>
@@ -262,7 +259,7 @@ export default function Home() {
           <div className="rv">
             <span className="tag">Education</span>
             <h2>Learning</h2>
-            <div className="edu" id="edu" style={{ marginTop: 28 }}>
+            <div className="edu" id="edu">
               {edu.map(([years, title, school, top]) => (
                 <div className={top ? "ed top" : "ed"} key={title}>
                   <span>{years}</span>
@@ -275,49 +272,84 @@ export default function Home() {
       </section>
 
       <section className="contact" id="contact">
-        <div className="wrap"><h2 className="hire">Hire <span className="glow">Me</span></h2></div>
         <div className="wrap cgrid">
           <div className="rv">
             <span className="tag">Contact</span>
-            <h2>Let&apos;s build a better <span className="glow">workplace</span></h2>
-            <p className="lead" style={{ marginBottom: 0 }}>Open to conversations about HR operations, recruitment and people &amp; culture roles.</p>
+            <h2 className="cta-title">Let&apos;s build a better workplace.</h2>
+            <p className="lead flush">Open to conversations about HR operations, recruitment and people &amp; culture roles.</p>
+            <div className="cta-row">
+              <a className="btn hire-btn" href="mailto:mohshinimampranto@gmail.com?subject=Hiring%20enquiry">
+                Hire me
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+              </a>
+              <CvButton href={RESUME} className="ghost" tone="dark" />
+            </div>
           </div>
           <div className="card rv">
             <div className="ref">
-              <img src="/pranto-ref.webp" alt="Portrait of Pranto" loading="lazy" />
+              <img src="/pranto-avatar.webp" alt="Portrait of Pranto" width={84} height={84} loading="lazy" decoding="async" />
               <div>
-                <h3 style={{ fontSize: 20 }}>Mohshin Imam Pranto</h3>
-                <p style={{ color: "var(--mute)", margin: "4px 0 0", fontSize: 15 }}>HR Generalist · People &amp; Culture</p>
+                <h3>Mohshin Imam Pranto</h3>
+                <p>HR Generalist · People &amp; Culture</p>
               </div>
             </div>
             <div className="refc"><p>Open to HR Generalist, HR Operations and People &amp; Culture roles.</p></div>
           </div>
           <div className="ways rv">
             <a className="way" href="mailto:mohshinimampranto@gmail.com">
-              <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6" /></svg>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6" /></svg>
               <div><small>Email</small><b>mohshinimampranto@gmail.com</b></div>
             </a>
             <a className="way" href="tel:+8801622710529">
-              <svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2" /></svg>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2" /></svg>
               <div><small>Phone</small><b>+880 1622 710529</b></div>
             </a>
             <a className="way" href="https://www.linkedin.com/in/mohshin-imam-pranto" target="_blank" rel="noopener">
-              <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3" /><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7" /></svg>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3" /><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7" /></svg>
               <div><small>LinkedIn</small><b>in/mohshin-imam-pranto</b></div>
             </a>
             <div className="way">
-              <svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z" /><circle cx="12" cy="10" r="2.5" /></svg>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z" /><circle cx="12" cy="10" r="2.5" /></svg>
               <div><small>Location</small><b>Mohammadpur, Dhaka</b></div>
             </div>
-          </div>
-          <div className="cvrow rv">
-            <a className="btn" href={RESUME} target="_blank" rel="noopener"><DownloadIcon />Get Resume / CV</a>
           </div>
         </div>
       </section>
 
+      </main>
+
       <footer>
-        <div className="wrap"><span>© 2026 Mohshin Imam Pranto</span><span>HR Generalist · Dhaka, Bangladesh</span></div>
+        <div className="wrap ft">
+          <div className="ft-brand">
+            <a className="logo" href="#top"><span className="logo-mark"><img src="/logo-mark.webp" width={123} height={192} alt="" /></span>Mohshin Imam Pranto</a>
+            <p>HR Generalist building clear, fair and people-first HR systems for growing teams in Dhaka, Bangladesh.</p>
+            <span className="ft-open"><i aria-hidden="true"></i>Open to new opportunities</span>
+          </div>
+          <nav className="ft-col" aria-label="Footer">
+            <h3>Explore</h3>
+            <ul>
+              {NAV_LINKS.map(([href, label]) => (
+                <li key={href}><a href={href}>{label}</a></li>
+              ))}
+            </ul>
+          </nav>
+          <div className="ft-col">
+            <h3>Get in touch</h3>
+            <ul>
+              <li><a href="mailto:mohshinimampranto@gmail.com">Email</a></li>
+              <li><a href="tel:+8801622710529">+880 1622 710529</a></li>
+              <li><a href="https://www.linkedin.com/in/mohshin-imam-pranto" target="_blank" rel="noopener">LinkedIn ↗</a></li>
+              <li><a href={RESUME} target="_blank" rel="noopener" type="application/pdf">Resume / CV ↗</a></li>
+            </ul>
+          </div>
+        </div>
+        <div className="wrap ft-bar">
+          <span>© 2026 Mohshin Imam Pranto. All rights reserved.</span>
+          <a className="totop" href="#top">
+            Back to top
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" /></svg>
+          </a>
+        </div>
       </footer>
 
       <LandingFx />

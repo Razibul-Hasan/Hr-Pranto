@@ -2,15 +2,22 @@
 
 import { useEffect } from "react";
 
-type Rv = { el: HTMLElement; dx: number; dy: number; off: number; bars: HTMLElement[] };
 type Counter = HTMLElement & { run?: number };
 
-/** Scroll-scrubbed reveals, parallax, stat counters and hero chip placement for the landing page. */
+/**
+ * Everything the page reveals on scroll. Keep in sync with the `.fx` rules in globals.css,
+ * which hide these from first paint (the class is set by the gate script in layout.tsx).
+ */
+const REVEAL = "section .tag,section h2,section .lead,.stats>div,.rv";
+
+/** Scroll reveals, stat counters, smooth in-page links and hero chip placement. */
 export default function LandingFx() {
   useEffect(() => {
     const $$ = <T extends Element = HTMLElement>(s: string) => [...document.querySelectorAll<T & Element>(s)] as T[];
+    const html = document.documentElement;
     const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const cleanups: (() => void)[] = [];
+    html.classList.add("fx-live"); // tells the gate's failsafe that reveals are running
 
     // In-page links (#about, #contact, ...) scroll smoothly without putting the #id in the URL.
     if (location.hash) history.replaceState(null, "", location.pathname + location.search);
@@ -29,107 +36,76 @@ export default function LandingFx() {
     document.addEventListener("click", onAnchorClick);
     cleanups.push(() => document.removeEventListener("click", onAnchorClick));
 
-    $$(".hero-txt>*,section .tag,section h2,section .lead,.stats>div").forEach((el) => el.classList.add("rv"));
-    $$(".tl>.job,.minor>.job:first-child,.about>.frame").forEach((el) => el.classList.add("fl"));
-    $$(".minor>.job:last-child,.about>div:not(.frame),.cgrid>.card").forEach((el) => el.classList.add("fr"));
-
-    const rvs: Rv[] = $$(".rv").map((el) => {
-      const sib = el.parentElement ? [...el.parentElement.children].indexOf(el) : 0;
-      return {
-        el,
-        dx: el.classList.contains("fl") ? -90 : el.classList.contains("fr") ? 90 : 0,
-        dy: el.matches(".fl,.fr") ? 0 : 70,
-        off: (el.matches(".skills>.card,.imp>.card,.edu>.ed,.stats>div") ? sib % 4 : 0) * 0.12,
-        bars: $$<HTMLElement>("s[data-w]").filter((s) => el.contains(s)),
-      };
-    });
-    const fill = (o: Rv, on: boolean) => o.bars.forEach((s) => (s.style.width = on ? s.dataset.w + "%" : "0"));
-
-    const ht = document.querySelector<HTMLElement>(".hero-txt")!;
-    const ph = document.querySelector<HTMLElement>(".photo")!;
-    const hs = $$("section h2");
-    let tick = 0;
-    const scrub = () => {
-      tick = 0;
-      const vh = innerHeight, y = scrollY;
-      for (const o of rvs) {
-        const r = o.el.getBoundingClientRect();
-        if (r.top > vh * 1.2 || r.bottom < -vh * 0.5) {
-          if (r.top > vh) o.el.style.opacity = "0";
-          continue;
-        }
-        let p = (vh - r.top) / (vh * 0.42) - o.off;
-        p = Math.max(0, Math.min(1, p));
-        const e = 1 - (1 - p) ** 3;
-        o.el.style.opacity = String(e);
-        o.el.style.transform = `translate(${o.dx * (1 - e)}px,${o.dy * (1 - e)}px)`;
-        fill(o, p > 0.7);
-      }
-      if (y < vh * 1.2) {
-        ht.style.translate = `0 ${y * 0.35}px`;
-        ht.style.opacity = String(Math.max(0, 1 - y / (vh * 0.8)));
-        ph.style.translate = `0 ${y * 0.15}px`;
-      }
-      hs.forEach((h) => {
-        const r = h.getBoundingClientRect();
-        if (r.bottom < 0 || r.top > vh) return;
-        h.style.translate = `${((r.top + r.height / 2) / vh - 0.5) * -80}px 0`;
+    const fillBars = (el: Element, delay = 0) =>
+      el.querySelectorAll<HTMLElement>("s[data-w]").forEach((s) => {
+        s.style.transitionDelay = `${delay + 0.25}s`;
+        s.style.width = s.dataset.w + "%";
       });
+
+    const counters = $$<Counter>("[data-n]");
+    const countUp = (el: Counter) => {
+      const n = +el.dataset.n!;
+      const id = (el.run = (el.run || 0) + 1), t0 = performance.now(), dur = Math.min(1800, 700 + n * 8);
+      const step = (t: number) => {
+        if (el.run !== id) return;
+        const p = Math.min(1, (t - t0) / dur);
+        el.textContent = String(Math.round(n * (1 - (1 - p) ** 3)));
+        if (p < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
     };
-    if (still) {
-      rvs.forEach((o) => fill(o, true));
+
+    // Reduced motion (or the gate's failsafe already gave up): show everything as-is.
+    if (still || !html.classList.contains("fx")) {
+      $$(REVEAL).forEach((el) => fillBars(el));
     } else {
-      const onScroll = () => {
-        if (!tick) {
-          tick = 1;
-          requestAnimationFrame(scrub);
-        }
-      };
-      addEventListener("scroll", onScroll, { passive: true });
-      addEventListener("resize", scrub);
-      scrub();
-      cleanups.push(() => {
-        removeEventListener("scroll", onScroll);
-        removeEventListener("resize", scrub);
-      });
+      counters.forEach((el) => (el.textContent = "0"));
+
+      // Reveal once, as each element scrolls into view. Elements that arrive together get a short
+      // stagger in reading order, so a row of cards cascades instead of popping in at once.
+      const io = new IntersectionObserver(
+        (entries) => {
+          const arriving = entries
+            .filter((en) => en.isIntersecting)
+            .map((en) => ({ el: en.target as HTMLElement, r: en.boundingClientRect }))
+            .sort((a, b) => a.r.top - b.r.top || a.r.left - b.r.left);
+          arriving.forEach(({ el }, i) => {
+            const d = Math.min(i, 6) * 0.08;
+            el.style.setProperty("--d", `${d}s`);
+            el.classList.add("in");
+            fillBars(el, d);
+            el.querySelectorAll<Counter>("[data-n]").forEach((c) => setTimeout(() => countUp(c), d * 1000 + 150));
+            io.unobserve(el);
+          });
+        },
+        { rootMargin: "0px 0px -8% 0px", threshold: 0.12 },
+      );
+
+      // Wait for the loading screen to lift, so the first reveals play where the visitor can see them.
+      const start = () => $$(REVEAL).forEach((el) => io.observe(el));
+      if (html.classList.contains("is-loading")) {
+        const mo = new MutationObserver(() => {
+          if (html.classList.contains("is-loading")) return;
+          mo.disconnect();
+          start();
+        });
+        mo.observe(html, { attributes: true, attributeFilter: ["class"] });
+        cleanups.push(() => mo.disconnect());
+      } else start();
+      cleanups.push(() => io.disconnect());
     }
 
-    const cio = new IntersectionObserver(
-      (es) =>
-        es.forEach((en) => {
-          const el = en.target as Counter, n = +el.dataset.n!;
-          if (!en.isIntersecting) {
-            el.run = 0;
-            if (!still) el.textContent = "0";
-            return;
-          }
-          if (still) {
-            el.textContent = String(n);
-            return;
-          }
-          const id = (el.run = (el.run || 0) + 1), t0 = performance.now(), dur = Math.min(1600, 500 + n * 8);
-          const step = (t: number) => {
-            if (el.run !== id) return;
-            const p = Math.min(1, (t - t0) / dur);
-            el.textContent = String(Math.floor(n * p));
-            if (p < 1) requestAnimationFrame(step);
-            else el.textContent = String(n);
-          };
-          requestAnimationFrame(step);
-        }),
-      { threshold: 0.6 },
-    );
-    $$("[data-n]").forEach((el) => cio.observe(el));
-    cleanups.push(() => cio.disconnect());
-
+    // Hero fact cards sit at fixed points on the portrait, whatever its rendered size.
+    const ph = document.querySelector<HTMLElement>(".photo")!;
     const chips = $$(".chip"), img = ph.querySelector("img")!;
     const place = () => {
-      const vw = document.documentElement.clientWidth, pr = ph.getBoundingClientRect(), PW = ph.clientWidth;
+      const vw = html.clientWidth, pr = ph.getBoundingClientRect(), PW = ph.clientWidth;
       const Wi = img.clientWidth, Hi = img.clientHeight, il = img.offsetLeft, it = img.offsetTop, m = vw < 700;
       const L: [number, number, string][] = m
-        ? [[0.3, 0.3, "r"], [0.66, 0.54, "l"], [0.2, 0.74, "r"]]
+        ? [[0.34, 0.5, "r"], [0.68, 0.66, "l"], [0.3, 0.84, "r"]] // below the face on phones
         : [[0.32, 0.12, "r"], [0.24, 0.4, "r"], [0.16, 0.68, "r"]];
-      const minX = -pr.left + 8, maxX = vw - pr.left - 8;
+      // On the two-column layout the badges may reach into the column gap, but never over the hero text.
+      const minX = m ? -pr.left + 8 : -20, maxX = vw - pr.left - 8;
       chips.forEach((c, i) => {
         const [fx, fy, side] = L[i], cw = c.offsetWidth, ch = c.offsetHeight;
         let x = il + Wi * fx - (side == "r" ? cw : 0);
