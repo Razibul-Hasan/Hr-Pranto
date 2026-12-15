@@ -1,0 +1,12 @@
+/* Makes /sitemap.xml readable when a person opens it. Search engines ignore this file. */
+@namespace image url("http://www.google.com/schemas/sitemap-image/1.1");
+urlset{display:block;max-width:820px;margin:0 auto;padding:48px 20px 80px;background:#F7F6F2;color:#0F1B33;font:16px/1.6 Inter,system-ui,sans-serif}
+urlset::before{content:"Sitemap";display:block;font-size:44px;font-weight:800;line-height:1.1;letter-spacing:-.02em}
+urlset::after{content:"This version is for search engines. For clickable links, open /sitemap instead.";display:block;margin-top:28px;color:#5B6577}
+url{display:block;margin-top:24px;padding:18px 20px;background:#fff;border:1px solid #D3CFC3;border-radius:14px}
+loc{display:block;color:#2547D0;font-weight:600;overflow-wrap:anywhere}
+lastmod{display:block;color:#5B6577;font-size:15px}
+lastmod::before{content:"Last updated: "}
+image|image{display:block;margin-top:6px;font-size:14px;color:#5B6577}
+image|image::before{content:"Photo: "}
+image|loc{display:inline;color:inherit;font-weight:400}

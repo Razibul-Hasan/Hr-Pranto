@@ -1,9 +1,49 @@
 /* eslint-disable @next/next/no-img-element */
+import type { Metadata } from "next";
 import CvButton from "@/components/CvButton";
 import LandingFx from "@/components/LandingFx";
 import MobileNav from "@/components/MobileNav";
 import Preloader from "@/components/Preloader";
 import { NAV_LINKS } from "@/lib/nav";
+import { DESCRIPTION, INDEXABLE, TITLE } from "@/lib/site";
+import { profileJsonLd } from "@/lib/structured-data";
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+  robots: INDEXABLE,
+  openGraph: {
+    type: "website",
+    url: "/",
+    siteName: "Mohshin Imam Pranto",
+    title: TITLE,
+    description: DESCRIPTION,
+    locale: "en_US",
+    // 1200x630 (1.91:1) is the size Facebook, LinkedIn, WhatsApp, X and Slack all display best.
+    images: [
+      {
+        // ?v= changes whenever the image does, so Facebook/LinkedIn/WhatsApp fetch the new one instead of a cached copy.
+        url: "/og-image.jpg?v=2",
+        width: 1200,
+        height: 630,
+        type: "image/jpeg",
+        alt: "Mohshin Imam Pranto, HR Generalist at WPXPO in Dhaka: 150+ employees supported, 20+ hires, 6 HR policies and SOPs.",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: TITLE,
+    description: DESCRIPTION,
+    images: [
+      {
+        url: "/og-image.jpg?v=2",
+        width: 1200,
+        height: 630,
+        alt: "Mohshin Imam Pranto, HR Generalist at WPXPO in Dhaka.",
+      },
+    ],
+  },
+};
 
 const RESUME = "/MI-Pranto-Resume.pdf";
 
@@ -57,6 +97,7 @@ const stats: [number, string][] = [
 export default function Home() {
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(profileJsonLd) }} />
       <a className="skip" href="#main">Skip to content</a>
       <nav className="topnav" aria-label="Primary">
         <div className="wrap">
@@ -79,7 +120,7 @@ export default function Home() {
             <h1>Mohshin Imam <span>Pranto</span></h1>
             <p className="role">HR Operations <i>·</i> Recruitment <i>·</i> People &amp; Culture</p>
             <p className="sum">
-              I build HR systems that people actually follow: clear policies, disciplined attendance, KPI-based
+              I&apos;m a Bangladeshi HR professional who builds HR systems people actually follow: clear policies, disciplined attendance, KPI-based
               performance and payroll that&apos;s compliant, across software, corporate and factory teams.
             </p>
             <div className="cta">
@@ -88,7 +129,7 @@ export default function Home() {
             </div>
           </div>
           <div className="photo">
-            <img src="/pranto-hero.webp" alt="Mohshin Imam Pranto in a dark suit, arms crossed" width={640} height={951} fetchPriority="high" decoding="async" />
+            <img src="/pranto-hero.webp" alt="Mohshin Imam Pranto, Bangladeshi HR Generalist, in a dark suit with arms crossed" width={640} height={951} fetchPriority="high" decoding="async" />
             <div className="chip c1">
               <i aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2" /><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18" /></svg></i>
               <div><b>2.5+ years</b><span>in HR operations</span></div>
@@ -119,14 +160,14 @@ export default function Home() {
       <section id="about">
         <div className="wrap about">
           <div className="frame rv">
-            <img src="/pranto-desk.webp" alt="Pranto at his desk with a laptop" width={640} height={800} loading="lazy" decoding="async" />
+            <img src="/pranto-desk.webp" alt="Mohshin Imam Pranto at his desk with a laptop" width={640} height={800} loading="lazy" decoding="async" />
             <div className="badge"><b>Your Business Growth Partner</b>“When your people grow, your business grows.”</div>
           </div>
           <div className="rv">
             <span className="tag">About</span>
             <h2>HR that runs like a <span className="glow">system</span>, and feels human</h2>
             <p>
-              I&apos;m an HR Generalist with 2.5+ years across HR operations, recruitment, employee relations, performance
+              I&apos;m Mohshin Imam Pranto, a Bangladeshi HR Generalist with 2.5+ years across HR operations, recruitment, employee relations, performance
               management, payroll administration and compliance. Today I manage end-to-end HR for 38 employees at WPXPO;
               before that I supported a workforce of 150+ at Fitment Craft.
             </p>
@@ -146,7 +187,7 @@ export default function Home() {
       <section className="impact" id="impact">
         <div className="wrap">
           <span className="tag">Impact</span>
-          <h2>Results, measured</h2>
+          <h2>HR results, measured</h2>
           <p className="lead">A few outcomes from my current role at WPXPO.</p>
           <div className="imp">
             <div className="card rv">
@@ -180,7 +221,7 @@ export default function Home() {
       <section id="experience">
         <div className="wrap">
           <span className="tag">Experience</span>
-          <h2>Career path</h2>
+          <h2>My HR career path</h2>
           <p className="lead">From HR intern to running people operations end to end.</p>
           <div className="tl">
             <article className="job now rv">
@@ -229,8 +270,8 @@ export default function Home() {
       <section className="impact" id="skills">
         <div className="wrap">
           <span className="tag">Core skills</span>
-          <h2>What I bring to a people team</h2>
-          <p className="lead">Ten areas I bring to every HR team.</p>
+          <h2>HR skills I bring to your team</h2>
+          <p className="lead">Ten areas of HR I work in, from hiring to payroll.</p>
           <div className="skills" id="sk">
             {skills.map(([icon, title, sub]) => (
               <div className="card sk rv" key={title}>
@@ -246,7 +287,7 @@ export default function Home() {
         <div className="wrap two">
           <div className="rv">
             <span className="tag">Tools</span>
-            <h2>Systems I work in</h2>
+            <h2>HR systems I work in</h2>
             <div className="tools" id="tools">
               {tools.map(([group, items]) => (
                 <div key={group}>
@@ -287,7 +328,7 @@ export default function Home() {
           </div>
           <div className="card rv">
             <div className="ref">
-              <img src="/pranto-avatar.webp" alt="Portrait of Pranto" width={84} height={84} loading="lazy" decoding="async" />
+              <img src="/pranto-avatar.webp" alt="Portrait of Mohshin Imam Pranto" width={84} height={84} loading="lazy" decoding="async" />
               <div>
                 <h3>Mohshin Imam Pranto</h3>
                 <p>HR Generalist · People &amp; Culture</p>
@@ -322,7 +363,7 @@ export default function Home() {
         <div className="wrap ft">
           <div className="ft-brand">
             <a className="logo" href="#top"><span className="logo-mark"><img src="/logo-mark.webp" width={123} height={192} alt="" /></span>Mohshin Imam Pranto</a>
-            <p>HR Generalist building clear, fair and people-first HR systems for growing teams in Dhaka, Bangladesh.</p>
+            <p>Bangladeshi HR Generalist building clear, fair and people-first HR systems for growing teams in Dhaka.</p>
             <span className="ft-open"><i aria-hidden="true"></i>Open to new opportunities</span>
           </div>
           <nav className="ft-col" aria-label="Footer">
@@ -344,7 +385,7 @@ export default function Home() {
           </div>
         </div>
         <div className="wrap ft-bar">
-          <span>© 2026 Mohshin Imam Pranto. All rights reserved.</span>
+          <span>© 2026 Mohshin Imam Pranto. All rights reserved. <a href="/sitemap">Sitemap</a></span>
           <a className="totop" href="#top">
             Back to top
             <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" /></svg>

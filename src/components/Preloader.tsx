@@ -172,8 +172,8 @@ export default function Preloader() {
         className="preloader-curtain"
       >
         <div className="pl-top">
-          {/* eslint-disable-next-line @next/next/no-img-element -- tiny pre-sized webp, same file as the header logo */}
-          <p className="pl-logo"><span className="logo-mark"><img src="/logo-mark.webp" width={123} height={192} alt="" /></span>M.I. PRANTO</p>
+          {/* eslint-disable-next-line @next/next/no-img-element -- same logo file as the header, already cached */}
+          <p className="pl-logo"><span className="logo-mark"><img src="/logo-mark.webp" width={123} height={192} alt="" /></span>Mohshin Imam Pranto</p>
           <p className="pl-sub">HR Generalist</p>
         </div>
 
