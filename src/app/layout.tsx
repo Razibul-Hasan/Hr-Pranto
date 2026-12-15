@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Sora } from "next/font/google";
+import Analytics from "@/components/Analytics";
 import { DESCRIPTION, siteUrl, TITLE } from "@/lib/site";
 import "./globals.css";
 
@@ -72,6 +73,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <script dangerouslySetInnerHTML={{ __html: extensionGuard }} />
         <script dangerouslySetInnerHTML={{ __html: gate }} />
         {children}
+        <Analytics />
       </body>
     </html>
   );
